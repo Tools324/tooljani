@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolJani - Free Online Tools</title>
+<meta name="description" content="Free online tools for images, QR codes and daily tasks. Fast, simple and easy to use.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#14213d;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#55e0b0}
+header a{color:white;text-decoration:none}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#14213d,#245b83);color:white}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#dce8f5}
+.search{width:100%;max-width:480px;padding:15px;border:0;border-radius:10px;font-size:16px;margin-top:15px}
+main{max-width:1000px;margin:auto;padding:25px 16px}
+h2{text-align:center}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 15px #0000000c}
+.card h3{margin-top:5px}
+.card p{color:#667085;font-size:14px}
+button{background:#087f68;color:white;border:0;padding:12px 17px;border-radius:8px;font-size:15px;cursor:pointer}
+input,textarea{width:100%;padding:12px;border:1px solid #ccd3df;border-radius:8px;margin:8px 0;font-size:15px}
+.tool-area{margin-top:25px}
+.tool-box{display:none;background:white;padding:22px;border-radius:14px;margin-top:20px}
+#result{overflow-wrap:anywhere;margin-top:12px}
+footer{text-align:center;padding:25px;color:#667085}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ ToolJani</div>
+<a href="#tools">Explore Tools</a>
+</header>
+
+<section class="hero">
+<h1>Free Online Tools</h1>
+<p>Simple, fast and useful tools for everyone.</p>
+<input class="search" id="search" placeholder="Search a tool..." oninput="filterTools()">
+</section>
+
+<main id="tools">
+<h2>Explore Our Tools</h2>
+<div class="tools" id="toolList">
+
+<div class="card" data-name="word counter">
+<h3>📝 Word Counter</h3>
+<p>Count words and characters instantly.</p>
+<button onclick="openTool('words')">Use Tool</button>
+</div>
+
+<div class="card" data-name="image compressor">
+<h3>🖼️ Image Compressor</h3>
+<p>Reduce image file size easily.</p>
+<button onclick="openTool('image')">Use Tool</button>
+</div>
+
+<div class="card" data-name="qr code generator">
+<h3>🔳 QR Generator</h3>
+<p>Create a QR code from any text or link.</p>
+<button onclick="openTool('qr')">Use Tool</button>
+</div>
+
+</div>
+
+<div class="tool-box" id="words">
+<h2>Word Counter</h2>
+<textarea id="wordText" placeholder="Type or paste your text..." oninput="countWords()"></textarea>
+<p id="wordResult">Words: 0 | Characters: 0</p>
+</div>
+
+<div class="tool-box" id="image">
+<h2>Image Compressor</h2>
+<input type="file" id="imageFile" accept="image/*">
+<label>Image quality</label>
+<input type="range" id="quality" min="20" max="95" value="70">
+<button onclick="compressImage()">Compress Image</button>
+<div id="imageResult"></div>
+</div>
+
+<div class="tool-box" id="qr">
+<h2>QR Code Generator</h2>
+<input id="qrText" placeholder="Enter text or website link">
+<button onclick="makeQR()">Generate QR</button>
+<div id="qrResult"></div>
+</div>
+</main>
+
+<footer>
+<p>© 2026 ToolJani. All rights reserved.</p>
+<p>Free tools for everyone ❤️</p>
+</footer>
+
+<script>
+function openTool(id){
+document.querySelectorAll('.tool-box').forEach(x=>x.style.display='none');
+document.getElementById(id).style.display='block';
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.dataset.name.includes(q)?'block':'none';
+});
+}
+function countWords(){
+let t=document.getElementById('wordText').value.trim();
+let words=t?t.split(/\s+/).length:0;
+document.getElementById('wordResult').textContent=
+'Words: '+words+' | Characters: '+document.getElementById('wordText').value.length;
+}
+function compressImage(){
+let file=document.getElementById('imageFile').files[0];
+if(!file){alert('Please select an image first');return;}
+let reader=new FileReader();
+reader.onload=e=>{
+let img=new Image();
+img.onload=()=>{
+let canvas=document.createElement('canvas');
+canvas.width=img.width;canvas.height=img.height;
+canvas.getContext('2d').drawImage(img,0,0);
+canvas.toBlob(blob=>{
+let url=URL.createObjectURL(blob);
+document.getElementById('imageResult').innerHTML=
+'<p>Original: '+(file.size/1024).toFixed(1)+' KB</p>'+
+'<p>Compressed: '+(blob.size/1024).toFixed(1)+' KB</p>'+
+'<a download="tooljani-compressed.jpg" href="'+url+'">Download Compressed Image</a>';
+},'image/jpeg',Number(document.getElementById('quality').value)/100);
+};
+img.src=e.target.result;
+};
+reader.readAsDataURL(file);
+}
+function makeQR(){
+let value=document.getElementById('qrText').value.trim();
+if(!value){alert('Enter some text or a link');return;}
+let url='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(value);
+document.getElementById('qrResult').innerHTML=
+'<p><img alt="QR Code" src="'+url+'"></p>'+
+'<a href="'+url+'" download="tooljani-qr.png">Download QR Code</a>';
+}
+</script>
+</body>
+</html>
