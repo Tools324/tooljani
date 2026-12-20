@@ -1,212 +1,236 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head> 
-  <meta name="google-site-verification" content="IMl4tQd6_OrQzt6nXKd3SzPOjxAIEvLo9t7wFXh6Ym0" />
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ToolJani - Free Online Tools | Word Counter, Image Compressor & QR Code Generator</title>
-<meta name="description" content="Use free online tools at ToolJani. Count words, compress images and generate QR codes quickly. No signup required." />
-<meta name="keywords" content="free online tools, word counter, image compressor, QR generator">
+<title>ToolJani - Free Online Tools</title>
+<meta name="description" content="Free online PDF tools, image compressor, image resizer, calculators and text tools. Fast and easy.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f7fb;color:#17233b}
-header{background:#111e38;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:26px;font-weight:bold;color:#43d6b0}
-header a{color:white;text-decoration:none}
-.hero{background:linear-gradient(120deg,#101e3a,#17617b);color:white;text-align:center;padding:65px 20px}
-.hero h1{font-size:38px;margin-bottom:14px}
-.hero p{color:#d5e9f1;margin-bottom:25px}
-.search{width:100%;max-width:550px;padding:16px;border:0;border-radius:12px;font-size:16px}
-main{max-width:1100px;margin:40px auto;padding:0 18px}
-h2{text-align:center;margin-bottom:25px;font-size:28px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 20px #15243a0c}
-.card h3{margin-bottom:12px;font-size:21px}
-.card p{color:#697386;line-height:1.5;margin-bottom:18px}
-button{background:#07866f;color:white;border:0;padding:12px 20px;border-radius:9px;font-size:15px;cursor:pointer}
-button:hover{background:#066b59}
-.tool-area{display:none;background:white;margin-top:30px;padding:25px;border-radius:18px;box-shadow:0 5px 20px #15243a12}
-.tool-area textarea,.tool-area input{width:100%;padding:13px;border:1px solid #ccd5e0;border-radius:9px;margin:12px 0;font-size:16px}
-.tool-area textarea{min-height:130px;resize:vertical}
-.stats{display:flex;flex-wrap:wrap;gap:12px;margin:15px 0}
-.stat{background:#e9f7f3;padding:12px;border-radius:10px;flex:1;min-width:100px}
-.stat b{display:block;font-size:22px;color:#087b68;margin-top:5px}
-#qrOutput{margin:20px auto;display:flex;justify-content:center}
-#qrOutput img,#qrOutput canvas{max-width:100%}
-#imagePreview{max-width:100%;max-height:250px;display:none;margin:15px auto}
-.result{margin:15px 0;overflow-wrap:anywhere}
-.close{background:#65738a;margin-bottom:18px}
-footer{text-align:center;padding:35px 15px;color:#697386}
-footer a{color:#087b68;margin:0 8px}
-@media(max-width:600px){
-.hero h1{font-size:30px}
-header{padding:16px}
-.card{padding:21px}
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:white;text-align:center;padding:35px 15px}
+header h1{font-size:38px;margin:0 0 8px}
+header p{margin:8px 0;color:#dbeafe}
+.search{width:90%;max-width:500px;padding:14px;border:0;border-radius:12px;margin-top:18px;font-size:16px}
+.container{max-width:1050px;margin:auto;padding:22px 15px}
+h2{font-size:22px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;border-radius:15px;padding:19px;box-shadow:0 3px 14px #0000000b}
+.card h3{margin:0 0 8px}
+.card p{color:#64748b;font-size:13px;min-height:30px}
+button,.upload{background:#2563eb;color:white;border:0;border-radius:9px;padding:11px 15px;cursor:pointer;font-weight:bold;display:inline-block}
+button:hover,.upload:hover{background:#1d4ed8}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:7px 0;font-size:15px}
+input[type=file]{background:#f8fafc}
+.result{margin-top:12px;padding:12px;background:#eff6ff;border-radius:8px;overflow-wrap:anywhere}
+.tool{margin-top:25px;scroll-margin-top:15px}
+footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:40px}
+.small{font-size:12px;color:#64748b}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">⚡ ToolJani</div>
-<a href="#tools">Explore Tools ↓</a>
+<h1>🛠️ ToolJani</h1>
+<p>Free Online Tools For Everyone</p>
+<p>PDF • Image • Calculator • Text Tools</p>
+<input class="search" id="search" placeholder="Search a tool..." oninput="searchTools()">
 </header>
 
-<section class="hero">
-<h1>Free Online Tools</h1>
-<p>Simple, fast and useful tools for everyone.</p>
-<input class="search" id="search" placeholder="🔍 Search a tool..." oninput="filterTools()">
-</section>
+<div class="container">
 
-<main id="tools">
-<h2>Explore Our Tools</h2>
+<h2>📄 PDF Tools</h2>
+<div class="grid">
+<div class="card"><h3>PDF Compressor</h3><p>Reduce PDF file size by converting pages to compressed images.</p><input type="file" id="compressFile" accept=".pdf"><button onclick="compressPDF()">Compress PDF</button><div id="compressResult"></div></div>
 
-<div class="tools" id="toolList">
+<div class="card"><h3>PDF Merger</h3><p>Combine multiple PDF files into one.</p><input type="file" id="mergeFiles" accept=".pdf" multiple><button onclick="mergePDF()">Merge PDFs</button><div id="mergeResult"></div></div>
 
-<div class="card" data-name="word counter">
-<h3>📝 Word Counter</h3>
-<p>Count words, characters and sentences instantly.</p>
-<button onclick="openTool('wordTool')">Use Tool →</button>
+<div class="card"><h3>PDF Splitter</h3><p>Extract selected pages into a new PDF.</p><input type="file" id="splitFile" accept=".pdf"><input id="pages" placeholder="Pages e.g. 1,3,5-7"><button onclick="splitPDF()">Split PDF</button><div id="splitResult"></div></div>
+
+<div class="card"><h3>JPG to PDF</h3><p>Convert JPG and PNG images into PDF.</p><input type="file" id="jpgFiles" accept="image/*" multiple><button onclick="imagesToPDF()">Convert to PDF</button><div id="jpgResult"></div></div>
 </div>
 
-<div class="card" data-name="image compressor">
-<h3>🖼️ Image Compressor</h3>
-<p>Reduce image file size easily in your browser.</p>
-<button onclick="openTool('imageTool')">Use Tool →</button>
+<h2>🖼️ Image Tools</h2>
+<div class="grid">
+<div class="card"><h3>Image Compressor</h3><p>Compress images and download smaller files.</p><input type="file" id="imageCompress" accept="image/*"><label>Quality</label><input type="range" id="quality" min="10" max="95" value="65"><button onclick="compressImage()">Compress Image</button><div id="imageCompressResult"></div></div>
+
+<div class="card"><h3>Image Resizer</h3><p>Resize an image to your desired dimensions.</p><input type="file" id="resizeFile" accept="image/*"><input type="number" id="width" placeholder="Width in pixels"><input type="number" id="height" placeholder="Height in pixels"><button onclick="resizeImage()">Resize Image</button><div id="resizeResult"></div></div>
 </div>
 
-<div class="card" data-name="qr generator">
-<h3>🔳 QR Generator</h3>
-<p>Create a QR code from any text or link.</p>
-<button onclick="openTool('qrTool')">Use Tool →</button>
+<h2>🧮 Calculator Tools</h2>
+<div class="grid">
+<div class="card"><h3>Age Calculator</h3><p>Calculate your age in years, months and days.</p><input type="date" id="birth"><button onclick="ageCalc()">Calculate Age</button><div id="ageResult"></div></div>
+
+<div class="card"><h3>Percentage Calculator</h3><p>Find the percentage of any number.</p><input type="number" id="percent" placeholder="Percentage (%)"><input type="number" id="total" placeholder="Total number"><button onclick="percentageCalc()">Calculate</button><div id="percentResult"></div></div>
+
+<div class="card"><h3>Discount Calculator</h3><p>Calculate sale price after discount.</p><input type="number" id="price" placeholder="Original price"><input type="number" id="discount" placeholder="Discount (%)"><button onclick="discountCalc()">Calculate Discount</button><div id="discountResult"></div></div>
 </div>
 
+<h2>✍️ Text Tools</h2>
+<div class="grid">
+<div class="card"><h3>Word Counter</h3><p>Count words, characters and sentences.</p><textarea id="textInput" rows="5" placeholder="Type or paste your text..." oninput="countWords()"></textarea><div class="result" id="wordResult">Words: 0 | Characters: 0</div></div>
 </div>
 
-<section class="tool-area" id="wordTool">
-<button class="close" onclick="closeTools()">← Back to Tools</button>
-<h2>📝 Word Counter</h2>
-<textarea id="wordText" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
-<div class="stats">
-<div class="stat">Words<b id="words">0</b></div>
-<div class="stat">Characters<b id="chars">0</b></div>
-<div class="stat">Sentences<b id="sentences">0</b></div>
+<p class="small">Your files are processed in your browser using the tools below. Do not close the page while processing.</p>
 </div>
-<button onclick="document.getElementById('wordText').value='';countWords()">Clear Text</button>
-</section>
-
-<section class="tool-area" id="imageTool">
-<button class="close" onclick="closeTools()">← Back to Tools</button>
-<h2>🖼️ Image Compressor</h2>
-<p>Select an image to compress it.</p>
-<input type="file" id="imageFile" accept="image/*">
-<img id="imagePreview" alt="Image preview">
-<p id="imageInfo" class="result"></p>
-<label>Image quality</label>
-<input type="range" id="quality" min="20" max="95" value="70">
-<button onclick="compressImage()">Compress Image</button>
-<div id="imageResult" class="result"></div>
-</section>
-
-<section class="tool-area" id="qrTool">
-<button class="close" onclick="closeTools()">← Back to Tools</button>
-<h2>🔳 QR Code Generator</h2>
-<input id="qrText" placeholder="Enter text or website URL">
-<button onclick="generateQR()">Generate QR Code</button>
-<div id="qrOutput"></div>
-<button id="qrDownload" style="display:none" onclick="downloadQR()">Download QR</button>
-</section>
-
-</main>
 
 <footer>
+<h3>ToolJani ❤️</h3>
+<p>Free Online Tools For Everyone</p>
 <p>© 2026 ToolJani. All rights reserved.</p>
-<p style="margin-top:10px">Free tools for everyone ❤️</p>
-<p style="margin-top:12px">
-<a href="#tools">Home</a>
-<a href="mailto:tooljani.contact@gmail.com">Contact</a>
-</p>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 <script>
-function openTool(id){
-closeTools();
-document.getElementById(id).style.display='block';
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
+const $=id=>document.getElementById(id);
+function msg(id,text){$(id).innerHTML='<div class="result">'+text+'</div>'}
+function download(blob,name){
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
-function closeTools(){
-document.querySelectorAll('.tool-area').forEach(x=>x.style.display='none');
-}
-function filterTools(){
-let q=document.getElementById('search').value.toLowerCase();
+function searchTools(){
+let q=$('search').value.toLowerCase();
 document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.dataset.name.includes(q)?'block':'none';
+c.style.display=c.innerText.toLowerCase().includes(q)?'':'none';
 });
 }
 function countWords(){
-let t=document.getElementById('wordText').value;
+let t=$('textInput').value;
 let words=t.trim()?t.trim().split(/\s+/).length:0;
-document.getElementById('words').textContent=words;
-document.getElementById('chars').textContent=t.length;
-document.getElementById('sentences').textContent=
-(t.match(/[.!?]+/g)||[]).length;
+let sentences=t.trim()?(t.match(/[.!?]+/g)||[]).length:0;
+$('wordResult').innerText='Words: '+words+' | Characters: '+t.length+' | Sentences: '+sentences;
 }
-let selectedImage=null;
-document.getElementById('imageFile').addEventListener('change',function(){
-let f=this.files[0];
-if(!f)return;
-if(!f.type.startsWith('image/')){alert('Please select an image.');return;}
-selectedImage=f;
-let preview=document.getElementById('imagePreview');
-preview.src=URL.createObjectURL(f);
-preview.style.display='block';
-document.getElementById('imageInfo').textContent=
-'Original size: '+(f.size/1024).toFixed(1)+' KB';
-document.getElementById('imageResult').textContent='';
+function ageCalc(){
+let v=$('birth').value;
+if(!v)return msg('ageResult','Please select your date of birth.');
+let b=new Date(v+'T00:00:00'),n=new Date();
+if(b>n)return msg('ageResult','Birth date cannot be in the future.');
+let y=n.getFullYear()-b.getFullYear();
+let m=n.getMonth()-b.getMonth();
+let d=n.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}
+if(m<0){y--;m+=12}
+msg('ageResult',`Your age: <b>${y} years, ${m} months, ${d} days</b>`);
+}
+function percentageCalc(){
+let p=Number($('percent').value),t=Number($('total').value);
+if($('percent').value===''||$('total').value===''||!Number.isFinite(p*t))return msg('percentResult','Enter valid numbers.');
+msg('percentResult',p+'% of '+t+' = <b>'+(p*t/100).toFixed(2)+'</b>');
+}
+function discountCalc(){
+let p=Number($('price').value),d=Number($('discount').value);
+if($('price').value===''||$('discount').value===''||p<0||d<0||d>100)return msg('discountResult','Enter a valid price and discount (0–100%).');
+msg('discountResult','You save: <b>'+(p*d/100).toFixed(2)+'</b><br>Final price: <b>'+(p-p*d/100).toFixed(2)+'</b>');
+}
+function loadImage(file){
+return new Promise((resolve,reject)=>{
+let img=new Image(),url=URL.createObjectURL(file);
+img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+img.onerror=reject;img.src=url;
 });
-function compressImage(){
-if(!selectedImage){alert('Please select an image first.');return;}
-let img=new Image();
-img.onload=function(){
-let canvas=document.createElement('canvas');
-let scale=Math.min(1,2000/Math.max(img.width,img.height));
-canvas.width=Math.round(img.width*scale);
-canvas.height=Math.round(img.height*scale);
-let ctx=canvas.getContext('2d');
-ctx.drawImage(img,0,0,canvas.width,canvas.height);
-canvas.toBlob(function(blob){
-if(!blob){alert('Compression failed.');return;}
-let url=URL.createObjectURL(blob);
-let size=(blob.size/1024).toFixed(1);
-document.getElementById('imageResult').innerHTML=
-'Compressed size: '+size+' KB<br><a href="'+url+'" download="tooljani-compressed.jpg">⬇ Download Compressed Image</a>';
-},'image/jpeg',Number(document.getElementById('quality').value)/100);
-};
-img.src=URL.createObjectURL(selectedImage);
 }
-function generateQR(){
-let text=document.getElementById('qrText').value.trim();
-if(!text){alert('Please enter text or a link.');return;}
-let output=document.getElementById('qrOutput');
-output.innerHTML='';
-if(typeof QRCode==='undefined'){
-output.textContent='QR library loading failed. Please refresh the page.';
-return;
+async function compressImage(){
+try{
+let f=$('imageCompress').files[0];if(!f)return msg('imageCompressResult','Choose an image first.');
+let img=await loadImage(f),c=document.createElement('canvas');
+c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);
+let blob=await new Promise(r=>c.toBlob(r,'image/jpeg',Number($('quality').value)/100));
+if(!blob)return msg('imageCompressResult','Could not process this image.');
+download(blob,'tooljani-compressed.jpg');
+msg('imageCompressResult','Original: '+(f.size/1024).toFixed(1)+' KB<br>New: '+(blob.size/1024).toFixed(1)+' KB');
+}catch(e){msg('imageCompressResult','Image processing failed.')}
 }
-new QRCode(output,{text:text,width:220,height:220});
-document.getElementById('qrDownload').style.display='block';
+async function resizeImage(){
+try{
+let f=$('resizeFile').files[0];if(!f)return msg('resizeResult','Choose an image first.');
+let w=Number($('width').value),h=Number($('height').value);
+if(!w||!h||w>10000||h>10000)return msg('resizeResult','Enter valid dimensions (maximum 10000).');
+let img=await loadImage(f),c=document.createElement('canvas');
+c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+let blob=await new Promise(r=>c.toBlob(r,'image/png'));
+download(blob,'tooljani-resized.png');
+msg('resizeResult','Image resized to '+w+' × '+h+' pixels.');
+}catch(e){msg('resizeResult','Could not resize image.')}
 }
-function downloadQR(){
-let output=document.getElementById('qrOutput');
-let canvas=output.querySelector('canvas');
-let img=output.querySelector('img');
-let link=document.createElement('a');
-link.download='tooljani-qr.png';
-link.href=canvas?canvas.toDataURL('image/png'):img.src;
-link.click();
+async function mergePDF(){
+try{
+let fs=[...$('mergeFiles').files];if(fs.length<2)return msg('mergeResult','Choose at least two PDFs.');
+let out=await PDFLib.PDFDocument.create();
+for(let f of fs){
+let doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+let pages=await out.copyPages(doc,doc.getPageIndices());
+pages.forEach(p=>out.addPage(p));
+}
+download(new Blob([await out.save()],{type:'application/pdf'}),'tooljani-merged.pdf');
+msg('mergeResult','PDF files merged successfully!');
+}catch(e){msg('mergeResult','Merge failed. Check that the PDFs are valid and not password-protected.')}
+}
+async function splitPDF(){
+try{
+let f=$('splitFile').files[0],s=$('pages').value.trim();
+if(!f||!s)return msg('splitResult','Choose a PDF and enter page numbers.');
+let doc=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+let indices=[];
+for(let part of s.split(',')){
+let x=part.trim().split('-').map(Number);
+if(x.length===1&&Number.isInteger(x[0]))indices.push(x[0]-1);
+else if(x.length===2&&Number.isInteger(x[0])&&Number.isInteger(x[1])&&x[1]>=x[0]&&x[1]-x[0]<500){for(let i=x[0];i<=x[1];i++)indices.push(i-1)}
+else throw Error('Invalid page range');
+}
+if(!indices.length||indices.some(i=>i<0||i>=doc.getPageCount()))throw Error('Page out of range');
+let out=await PDFLib.PDFDocument.create();
+let pages=await out.copyPages(doc,[...new Set(indices)]);
+pages.forEach(p=>out.addPage(p));
+download(new Blob([await out.save()],{type:'application/pdf'}),'tooljani-split.pdf');
+msg('splitResult','Selected pages downloaded.');
+}catch(e){msg('splitResult','Invalid pages or PDF. Please check your page numbers.')}
+}
+async function imagesToPDF(){
+try{
+let fs=[...$('jpgFiles').files];if(!fs.length)return msg('jpgResult','Choose images first.');
+let {jsPDF}=window.jspdf,doc;
+for(let i=0;i<fs.length;i++){
+let img=await loadImage(fs[i]);
+let c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+c.getContext('2d').drawImage(img,0,0);
+let data=c.toDataURL('image/jpeg',0.9);
+let w=210,h=img.height*210/img.width;
+if(i===0)doc=new jsPDF({orientation:w>h?'landscape':'portrait',unit:'mm',format:'a4'});
+else doc.addPage('a4',w>h?'landscape':'portrait');
+let pw=doc.internal.pageSize.getWidth(),ph=doc.internal.pageSize.getHeight();
+let scale=Math.min(pw/img.width,ph/img.height);
+let dw=img.width*scale,dh=img.height*scale;
+doc.addImage(data,'JPEG',(pw-dw)/2,(ph-dh)/2,dw,dh);
+}
+doc.save('tooljani-images.pdf');
+msg('jpgResult','Your PDF has been created!');
+}catch(e){msg('jpgResult','Image to PDF conversion failed.')}
+}
+async function compressPDF(){
+try{
+let f=$('compressFile').files[0];if(!f)return msg('compressResult','Choose a PDF first.');
+if(!window.pdfjsLib)return msg('compressResult','PDF library not loaded. Refresh and try again.');
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+let {jsPDF}=window.jspdf,doc=null;
+for(let i=1;i<=pdf.numPages;i++){
+let page=await pdf.getPage(i),viewport=page.getViewport({scale:1.3});
+let c=document.createElement('canvas');c.width=viewport.width;c.height=viewport.height;
+await page.render({canvasContext:c.getContext('2d'),viewport}).promise;
+let data=c.toDataURL('image/jpeg',0.55);
+if(i===1)doc=new jsPDF({orientation:viewport.width>viewport.height?'landscape':'portrait',unit:'pt',format:[viewport.width,viewport.height]});
+else doc.addPage([viewport.width,viewport.height],viewport.width>viewport.height?'landscape':'portrait');
+doc.addImage(data,'JPEG',0,0,viewport.width,viewport.height);
+}
+let blob=doc.output('blob');download(blob,'tooljani-compressed.pdf');
+msg('compressResult','Original: '+(f.size/1024).toFixed(1)+' KB<br>New: '+(blob.size/1024).toFixed(1)+' KB<br><b>Note:</b> This image-based compression may reduce text clarity and removes selectable text and links.');
+}catch(e){msg('compressResult','Compression failed. Try a smaller, unlocked PDF.')}
 }
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 </html>
